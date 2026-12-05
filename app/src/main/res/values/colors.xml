@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Dark theme colors -->
+    <color name="background_dark">#FF121212</color>
+    <color name="surface_dark">#FF1E1E1E</color>
+    <color name="primary">#FF00C853</color>
+    <color name="primary_variant">#FF00A843</color>
+    <color name="secondary">#FF2979FF</color>
+    <color name="accent">#FFFFAB00</color>
+    <color name="error">#FFCF6679</color>
+    <color name="on_primary">#FF000000</color>
+    <color name="on_surface">#FFE0E0E0</color>
+    <color name="overlay_bg">#CC1E1E1E</color>
+    <color name="line_primary">#FF00E676</color>
+    <color name="line_secondary">#80FFAB00</color>
+    <color name="cue_ball">#FFFFFFFF</color>
+    <color name="table_green">#FF1B5E20</color>
+</resources>

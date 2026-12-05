@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Billiard Analyzer V2 – Lines</string>
+    <string name="start_analysis">Iniciar Análisis</string>
+    <string name="stop_analysis">Detener Análisis</string>
+    <string name="toggle_lines">Mostrar/Ocultar Líneas</string>
+    <string name="toggle_panel">Panel</string>
+    <string name="status_idle">Estado: Inactivo</string>
+    <string name="status_capturing">Estado: Capturando</string>
+    <string name="status_analyzing">Estado: Analizando</string>
+    <string name="balls_detected">Bolas detectadas: %1$d</string>
+    <string name="confidence">Confianza: %1$.0f%%</string>
+    <string name="permission_overlay">Se requiere permiso de superposición para el panel flotante</string>
+    <string name="permission_capture">Se requiere autorización de captura de pantalla</string>
+    <string name="notification_title">Billiard Analyzer activo</string>
+    <string name="notification_text">Análisis de mesa en curso</string>
+    <string name="channel_name">Análisis de Billar</string>
+    <string name="channel_description">Notificaciones del servicio de análisis</string>
+</resources>
