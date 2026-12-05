@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compilar BilliardAnalyzer – Guía rápida</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #22c55e;
+      --accent2: #4ade80;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 800px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 1.8rem; margin-bottom: 8px; }
+    h1 span { color: var(--accent); }
+    .subtitle { color: var(--muted); margin-bottom: 28px; }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid #334155;
+    }
+    .card h2 { margin-top: 0; font-size: 1.25rem; color: var(--accent2); }
+    ol, ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    code, .cmd {
+      background: #0f172a;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    .cmd-block {
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      margin: 10px 0;
+      border: 1px solid #334155;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      margin: 6px 8px 6px 0;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn:hover { background: var(--accent2); }
+    .btn.secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+    .warning {
+      background: #422006;
+      border-left: 4px solid #f59e0b;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+    .success {
+      background: #052e16;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      color: #052e16;
+      border-radius: 50%;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎱 Compilar <span>BilliardAnalyzer</span></h1>
+    <p class="subtitle">Guía para generar el APK desde el celular (sin PC) usando GitHub Actions. El proyecto ya incluye OpenCV.</p>
+
+    <div class="card">
+      <h2>Método recomendado: GitHub Actions</h2>
+      <p>Solo necesitas un navegador y una cuenta de GitHub. El APK se compila en la nube.</p>
+
+      <p><span class="step-num">1</span> <strong>Crea un repositorio nuevo</strong></p>
+      <p>Ve a <a href="https://github.com/new" target="_blank" style="color:var(--accent2)">github.com/new</a>, ponle el nombre <code>BilliardAnalyzer</code> y créalo (público o privado).</p>
+      <a class="btn" href="https://github.com/new" target="_blank">Crear repositorio en GitHub</a>
+
+      <p style="margin-top:18px"><span class="step-num">2</span> <strong>Sube el proyecto</strong></p>
+      <p>Descarga esta carpeta del proyecto, entra al repositorio recién creado y sube <strong>todo el contenido</strong> (no la carpeta contenedora). Puedes usar “Add file → Upload files” o Git desde el celular con Termux.</p>
+
+      <p style="margin-top:18px"><span class="step-num">3</span> <strong>Ejecuta el workflow</strong></p>
+      <p>En el repositorio ve a la pestaña <strong>Actions</strong>. Si es la primera vez, permite los workflows. Luego entra en <strong>Build Debug APK</strong> y pulsa <strong>Run workflow</strong>.</p>
+      <div class="warning">
+        También se ejecuta automáticamente cada vez que subes cambios a la rama <code>main</code> o <code>master</code>.
+      </div>
+
+      <p style="margin-top:18px"><span class="step-num">4</span> <strong>Descarga el APK</strong></p>
+      <p>Cuando el workflow termine en verde (<strong>Success</strong>), abre la ejecución y descarga el artefacto <strong>BilliardAnalyzer-debug</strong>. Descomprime el zip y instala el <code>app-debug.apk</code>.</p>
+      <div class="success">
+        Si Android pide permiso para instalar desde esa fuente, autorízalo. El APK es de depuración (no firmado para Play Store).
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Qué incluye esta versión</h2>
+      <ul>
+        <li>OpenCV 4.10.0 integrado (HoughCircles + máscara HSV).</li>
+        <li>Detector con fallback automático si OpenCV falla.</li>
+        <li>Motor matemático con sugerencias de tiro y dificultad.</li>
+        <li>Panel flotante mejorado.</li>
+        <li>Servicio de captura de pantalla con notificación.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Compilación local (opcional)</h2>
+      <p>Si tienes Android Studio o el SDK + JDK 17:</p>
+      <div class="cmd-block">./gradlew assembleDebug</div>
+      <p>El APK aparece en <code>app/build/outputs/apk/debug/app-debug.apk</code>.</p>
+    </div>
+
+    <div class="card">
+      <h2>Enlaces útiles</h2>
+      <a class="btn secondary" href="https://github.com/opencv/opencv" target="_blank">OpenCV en GitHub</a>
+      <a class="btn secondary" href="https://docs.github.com/en/actions" target="_blank">Documentación GitHub Actions</a>
+    </div>
+
+    <footer>
+      BilliardAnalyzer · Compilación asistida · OpenCV incluido
+    </footer>
+  </div>
+</body>
+</html>

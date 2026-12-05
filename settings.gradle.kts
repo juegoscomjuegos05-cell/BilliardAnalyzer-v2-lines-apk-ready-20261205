@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BilliardAnalyzer-v2-lines"
+rootProject.name = "BilliardAnalyzer"
 include(":app")
